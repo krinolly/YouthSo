@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>YouthOS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f2f2f2;
+}
+header{
+  background:#14532d;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+}
+.balance{
+  background:#22c55e;
+  padding:5px 10px;
+  border-radius:6px;
+}
+.container{
+  padding:15px;
+}
+.card{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:15px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+input,textarea{
+  width:100%;
+  padding:8px;
+  margin-top:8px;
+  margin-bottom:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+button{
+  background:#14532d;
+  color:white;
+  padding:10px;
+  border:none;
+  border-radius:6px;
+  width:100%;
+}
+.feed-item{
+  background:#e5e7eb;
+  padding:10px;
+  border-radius:6px;
+  margin-top:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>⚡ YouthOS</div>
+  <div class="balance">GHS 46</div>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Submit Intelligence</h3>
+<input type="text" id="title" placeholder="Title">
+<textarea id="desc" placeholder="Your idea"></textarea>
+<button onclick="post()">Submit</button>
+</div>
+
+<div class="card">
+<h3>Community Feed</h3>
+<div id="feed"></div>
+</div>
+
+</div>
+
+<script>
+function post(){
+  var title = document.getElementById("title").value;
+  var desc = document.getElementById("desc").value;
+
+  if(title=="" || desc==""){
+    alert("Fill all fields");
+    return;
+  }
+
+  var feed = document.getElementById("feed");
+  var div = document.createElement("div");
+  div.className="feed-item";
+  div.innerHTML="<b>"+title+"</b><br>"+desc;
+  feed.prepend(div);
+
+  document.getElementById("title").value="";
+  document.getElementById("desc").value="";
+}
+</script>
+
+</body>
+</html>
